@@ -12,7 +12,7 @@ Berikut adalah permasalahan bisnis yang diselesaikan melalui proyek ini:
 ## Cakupan Proyek
 Proyek ini mencakup beberapa tahapan utama:
 1. **Eksplorasi & Prapemrosesan Data (EDA):** Menganalisis karakteristik data HR dan mengidentifikasi masalah ketidakseimbangan kelas (*imbalanced data*).
-2. **Pemodelan Machine Learning:** Melatih dan mengevaluasi empat algoritma klasifikasi (Logistic Regression, Random Forest, XGBoost, dan SVM) untuk memprediksi target `Attrition`.
+2. **Pemodelan Machine Learning:** Melatih dan mengevaluasi algoritma klasifikasi Random Forest untuk memprediksi target `Attrition`.
 3. **Evaluasi Berbasis Kelas Minoritas:** Membandingkan performa model menggunakan metrik *Precision*, *Recall*, dan *F1-Score*, bukan sekadar *Accuracy*, mengingat sifat data yang tidak seimbang.
 4. **Pengembangan Business Dashboard:** Membangun *dashboard* interaktif menggunakan Streamlit untuk memvisualisasikan temuan analitik dan perbandingan performa model bagi para pemangku kepentingan.
 
