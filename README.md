@@ -41,10 +41,6 @@ pip install -r requirements.txt
   - *Attrition Rate by Job Satisfaction* (*Column chart*).
   - *Employee Distribution by Age Group & Attrition* (*Stacked column chart*).
 
-Link Dashboard: [Employee Attrition Business Dashboard (Looker Studio)](MASUKKAN_LINK_PUBLIK_LOOKER_STUDIO_DI_SINI)
-
-![Employee Attrition Business Dashboard](dashboard-attrition.jpg)
-
 ## Conclusion
 Berdasarkan eksperimen pemodelan *Machine Learning* yang telah dilakukan, dapat ditarik konklusi sebagai berikut:
 1. Kondisi dataset sangat tidak seimbang (pada data uji terdapat 173 kelas *Retained* berbanding 39 kelas *Attrition*).
