@@ -1,58 +1,76 @@
-# Proyek Akhir: Menyelesaikan Permasalahan Perusahaan Edutech
+# Proyek Akhir: Menyelesaikan Permasalahan Human Resources pada Perusahaan Jaya Jaya Maju
 
 ## Business Understanding
-Perusahaan Edutech sangat bergantung pada sumber daya manusia (SDM) yang berkualitas tinggi, seperti pengajar, pengembang kurikulum, hingga talenta teknologi (*Software Engineer*/*Data Scientist*) untuk memberikan layanan pendidikan terbaik. Tingginya tingkat perputaran karyawan (*employee turnover/attrition*) dapat mengganggu kelancaran operasional perusahaan, menurunkan kualitas produk pembelajaran, serta memicu lonjakan biaya untuk proses rekrutmen dan *onboarding* karyawan baru. Mempertahankan talenta terbaik adalah kunci krusial untuk menjaga stabilitas dan pertumbuhan bisnis perusahaan Edutech di pasar yang kompetitif.
+Jaya Jaya Maju merupakan perusahaan yang memiliki lebih dari 1.000 karyawan yang tersebar di berbagai departemen di seluruh negeri. Meskipun perusahaan telah berkembang cukup pesat, manajemen masih menghadapi kendala dalam mengelola SDM, terutama tingginya tingkat *attrition* (rasio jumlah karyawan yang keluar dibandingkan total karyawan keseluruhan) yang mencapai lebih dari 10%. Tingkat *attrition* yang tinggi berpotensi menghambat produktivitas operasional, menurunkan kualitas kerja tim, serta meningkatkan biaya rekrutmen dan *onboarding* karyawan baru.
 
 ### Permasalahan Bisnis
 Berikut adalah permasalahan bisnis yang diselesaikan melalui proyek ini:
-1. **Membengkaknya Biaya Operasional HR:** Kerugian waktu dan finansial yang signifikan akibat keluarnya karyawan secara tidak terduga.
-2. **Ketiadaan Sistem Peringatan Dini (*Early Warning System*):** Departemen HR kesulitan mendeteksi karyawan yang memiliki indikasi atau probabilitas tinggi untuk mengundurkan diri (*resign*) dalam waktu dekat.
-3. **Inefisiensi Program Retensi:** Program retensi karyawan (seperti bonus, kenaikan gaji, atau konseling) menjadi kurang efektif dan boros anggaran karena tidak disasarkan secara spesifik pada karyawan yang benar-benar berisiko keluar.
+1. **Tingginya Tingkat *Attrition*:** Perusahaan perlu mengetahui faktor-faktor utama yang mendorong karyawan mengundurkan diri dari Jaya Jaya Maju.
+2. **Identifikasi Karakteristik Karyawan Berisiko:** Departemen HR membutuhkan gambaran karakteristik umum karyawan yang memiliki kecenderungan lebih tinggi untuk mengalami *attrition*.
+3. **Ketiadaan Dashboard Pemantauan HR:** Manajemen memerlukan *business dashboard* yang memudahkan pemantauan metrik SDM dan faktor *attrition* secara ringkas dan berbasis data.
 
 ### Cakupan Proyek
 Proyek ini mencakup beberapa tahapan utama:
-1. **Eksplorasi & Prapemrosesan Data (EDA):** Menganalisis karakteristik data HR, menangani *missing values*, dan mengidentifikasi masalah ketidakseimbangan kelas (*imbalanced data*).
+1. **Eksplorasi & Prapemrosesan Data (EDA):** Mengidentifikasi kualitas data, menangani *missing values*, dan melakukan agregasi data untuk menemukan pola serta faktor pendorong *attrition*.
 2. **Pemodelan Machine Learning:** Melatih dan mengevaluasi algoritma klasifikasi (*Logistic Regression*, *Random Forest*, *XGBoost*, dan *SVM*) untuk memprediksi target `Attrition`.
-3. **Evaluasi Berbasis Kelas Minoritas:** Membandingkan performa model menggunakan metrik *Precision*, *Recall*, dan *F1-Score*, bukan sekadar *Accuracy*, mengingat sifat data yang tidak seimbang.
-4. **Pengembangan Business Dashboard:** Membangun *dashboard* interaktif menggunakan **Looker Studio** untuk memvisualisasikan faktor-faktor pendorong *attrition* bagi para pemangku kepentingan.
+3. **Evaluasi Model:** Membandingkan performa model dengan fokus pada metrik kelas minoritas (*Precision*, *Recall*, dan *F1-Score*).
+4. **Pengembangan Business Dashboard:** Membangun *dashboard* interaktif menggunakan **Looker Studio** untuk memvisualisasikan metrik utama dan faktor *attrition* bagi departemen HR.
 
 ### Persiapan
-Sumber data: Dataset HR Analytics Perusahaan (`employee_data.csv`) yang mencakup data demografi, riwayat pekerjaan, dan status *attrition* karyawan. Dataset mentah terdiri dari 1.470 baris dan 35 kolom. Setelah penghapusan 412 *missing values* pada kolom `Attrition`, tersisa 1.058 baris data valid, dengan data pengujian sebanyak 212 baris yang memiliki rasio kelas tidak seimbang (173 *Retained* vs 39 *Attrition*).
+**Sumber data:**  
+Dataset HR Analytics Jaya Jaya Maju (`employee_data.csv`) terdiri dari **1.470 baris** dan **35 kolom**. Setelah penghapusan `412` *missing values* pada kolom `Attrition`, tersisa **1.058 baris data valid**.  
+* Tautan dataset: `https://github.com/dicodingacademy/dicoding_dataset/blob/main/employee/employee_data.csv`
+* Cara mengakses: Buka tautan tersebut, unduh file `employee_data.csv`, lalu letakkan di dalam folder utama proyek sejajar dengan `notebook.ipynb`.
 
-Setup environment:
+**Setup environment:**
 
+Setup Environment - Anaconda
 ```bash
-# Clone repositori ini
-git clone [https://github.com/rianarifiya/submission-penerapan-data-science.git](https://github.com/rianarifiya/submission-penerapan-data-science.git)
-cd submission-penerapan-data-science
+conda create --name main-ds python=3.9
+conda activate main-ds
+pip install -r requirements.txt
+```
 
-# Instalasi library yang dibutuhkan
+Setup Environment - Shell/Terminal
+```bash
+pip install pipenv
+pipenv install
+pipenv shell
 pip install -r requirements.txt
 ```
 
 ## Business Dashboard
-*Business Dashboard* dibuat menggunakan **Looker Studio** dengan pendekatan visual yang bersih dan minimalis untuk audiens profesional (Departemen HR dan Manajemen Eksekutif). Dashboard ini menyajikan:
+*Business Dashboard* dibuat menggunakan **Looker Studio** untuk membantu departemen HR dan manajemen Jaya Jaya Maju memantau kondisi *attrition* karyawan. Dashboard ini dilengkapi dengan:
 - **Filter Interaktif:** *Drop-down* berdasarkan `Department` dan `OverTime`.
-- **KPI Scorecard:** Ringkasan metrik utama berupa *Total Employees*, *Total Attrition*, *Attrition Rate*, *Avg Monthly Income*, dan *Avg Age*.
+- **KPI Scorecard:** Menampilkan *Total Employees*, *Total Attrition*, *Attrition Rate*, *Avg Monthly Income*, dan *Avg Age*.
 - **Visualisasi Faktor Attrition:**
-  - *Attrition Rate by Department* & *Attrition Rate by Job Role* (*Bar chart*).
-  - *Impact of OverTime* terhadap tingkat *attrition* (*Column chart*).
-  - *Avg Monthly Income by Attrition Status* (*Column chart*).
-  - *Attrition Rate by Job Satisfaction* (*Column chart*).
-  - *Employee Distribution by Age Group & Attrition* (*Stacked column chart*).
+  - *Attrition Rate by Department* & *Attrition Rate by Job Role*.
+  - *Impact of OverTime* terhadap tingkat *attrition*.
+  - *Avg Monthly Income by Attrition Status*.
+  - *Attrition Rate by Job Satisfaction*.
+  - *Employee Distribution by Age Group & Attrition*.
+
+**Link Dashboard (Looker Studio):**  
+`https://datastudio.google.com/s/mXOI5Dbp24o`  
+
+
+![Employee Attrition Business Dashboard](riana_sk-dicoding-dashboard.jpg)
 
 ## Conclusion
-Berdasarkan eksperimen pemodelan *Machine Learning* yang telah dilakukan, dapat ditarik konklusi sebagai berikut:
-1. Kondisi dataset sangat tidak seimbang (pada data uji terdapat 173 kelas *Retained* berbanding 39 kelas *Attrition*).
-2. **Logistic Regression** terpilih sebagai model prediktif terbaik di antara model lainnya karena memberikan keseimbangan paling optimal dengan **F1-Score tertinggi (0.3265)** untuk memprediksi kelas minoritas.
-3. Model *Logistic Regression* memiliki tingkat **Precision sebesar 80.0%**. Artinya, jika model memprediksi seorang karyawan akan keluar, akurasi tebakan tersebut sangat tinggi (8 dari 10 prediksi adalah benar), sehingga tingkat *false positive* sangat minim.
-4. Meskipun memiliki *Precision* yang sangat baik, kelemahan seluruh model saat ini berada pada tingkat **Recall (20.5%)** yang masih rendah. Hal ini menandakan model masih kesulitan mendeteksi seluruh populasi karyawan yang berpotensi *resign* akibat kurangnya representasi sampel data minoritas.
+Berdasarkan hasil agregasi data, visualisasi, dan eksperimen pemodelan pada dataset Jaya Jaya Maju, diperoleh kesimpulan sebagai berikut:
+1. **Faktor Utama Penyebab Attrition:**
+   - **Lembur (`OverTime`):** Karyawan yang bekerja lembur memiliki *attrition rate* yang jauh lebih tinggi dibandingkan karyawan yang tidak lembur. *(Lengkapi dengan angka % hasil agregasi notebook kamu).*
+   - **Peran & Departemen (`JobRole` & `Department`):** Peran pekerjaan tertentu (seperti *Sales Representative* / *Laboratory Technician*) menunjukkan tingkat keluar yang lebih tinggi dibanding peran lainnya. *(Sesuaikan dengan urutan tertinggi dari hasil agregasi di notebook kamu).*
+   - **Pendapatan (`MonthlyIncome`) & Kepuasan Kerja (`JobSatisfaction`):** Karyawan yang mengalami *attrition* cenderung memiliki rata-rata pendapatan bulanan dan tingkat kepuasan kerja yang lebih rendah.
+2. **Karakteristik Umum Karyawan Berisiko Tinggi:**
+   - Berada pada kelompok usia muda hingga awal karier, bekerja lembur (`OverTime = Yes`), memiliki pendapatan bulanan di bawah rata-rata perusahaan, serta tingkat kepuasan kerja rendah. *(Sesuaikan poin ini dengan angka pasti dari notebook kamu).*
+3. **Hasil Pemodelan Prediktif:**
+   - Pada data uji (173 *Retained* vs 39 *Attrition*), **Logistic Regression** memberikan keseimbangan terbaik dengan **F1-Score 0.3265** dan **Precision 80.0%** (minim *false positive*), meskipun nilai **Recall (20.5%)** masih perlu ditingkatkan dengan teknik penanganan *imbalanced data* (seperti *SMOTE* atau *class weight*).
 
-## Rekomendasi Action Items (Optional)
-Berangkat dari konklusi di atas, berikut adalah rekomendasi tindakan yang dapat diambil perusahaan guna menyelesaikan permasalahan bisnis:
-
-- **Action Item 1: Terapkan Intervensi Retensi yang Tepat Sasaran**  
-  Departemen HR dapat segera menggunakan hasil prediksi *Logistic Regression* untuk melakukan intervensi (seperti sesi konseling *1-on-1*, peninjauan beban lembur, atau negosiasi insentif) kepada karyawan yang telah diidentifikasi berisiko tinggi. Dengan tingkat *Precision* 80%, alokasi waktu dan dana retensi ini akan menjadi sangat efisien dan meminimalisir salah sasaran.
-
-- **Action Item 2: Optimalisasi Model dengan Pendekatan *Imbalanced Learning***  
-  Tim Data/IT perlu melakukan iterasi model lanjutan dengan menerapkan teknik penyeimbangan data pada tahap prapemrosesan (misalnya menggunakan *SMOTE* untuk menciptakan data sintetis kelas minoritas) atau menambahkan *class weight* pada parameter model. Hal ini diwajibkan untuk menaikkan nilai *Recall* sehingga tidak ada lagi karyawan potensial keluar yang luput dari pendeteksian sistem (*false negative*).
+## Rekomendasi Action Items
+- **Action Item 1: Evaluasi Beban Lembur dan Skema Kompensasi**  
+  Departemen HR perlu meninjau kembali beban kerja dan kebijakan lembur pada departemen/posisi dengan *attrition rate* tertinggi, serta melakukan *benchmarking* gaji agar tetap kompetitif bagi talenta dengan pendapatan di bawah rata-rata.
+- **Action Item 2: Program Retensi Proaktif & Konseling *1-on-1***  
+  Lakukan sesi evaluasi berkala (*1-on-1*) khusus untuk kelompok karyawan yang memiliki profil risiko tinggi (pekerja lembur, usia muda, kepuasan kerja rendah, dan terdeteksi berisiko oleh model) untuk mengidentifikasi masalah lebih dini.
+- **Action Item 3: Peningkatan Model Prediktif (*Imbalanced Learning*)**  
+  Tim Data/IT dapat melakukan iterasi lanjutan menggunakan teknik penyeimbangan data seperti *SMOTE* atau penyesuaian `class_weight` untuk meningkatkan nilai *Recall* agar lebih sedikit karyawan berisiko *resign* yang luput dari deteksi sistem.
