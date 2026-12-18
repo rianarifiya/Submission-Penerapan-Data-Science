@@ -103,7 +103,7 @@ python prediction.py data/employee_data_cleaned.csv
 1. **Tingkat Attrition dan Faktor yang Berasosiasi:**  
    Dari **1.058 karyawan** dengan status `Attrition` yang tercatat (di luar 412 baris tanpa label), sebanyak **179 karyawan (16,92%)** keluar, melebihi ambang 10% yang menjadi perhatian perusahaan. Faktor yang paling menonjol berasosiasi dengan *attrition* antara lain:
    - **Lembur (`OverTime`):** Karyawan yang lembur memiliki *attrition rate* **31,92%** dibandingkan **10,79%** pada karyawan yang tidak lembur. Kombinasi `OverTime = Yes` dan `Travel_Frequently` mencapai **44,26%**.
-   - **Peran & Departemen (`JobRole` & `Department`):** *Sales Representative* (**43,1%**, `n=58`) dan *Laboratory Technician* (**26,1%**, `n=188`) mencatat *attrition rate* tinggi. *(Tambahkan angka departemen tertinggi dari output Cell 13)*
+   - **Peran & Departemen (`JobRole` & `Department`):** *Sales Representative* (**43,1%**, `n=58`) dan *Laboratory Technician* (**26,1%**, `n=188`) mencatat *attrition rate* tinggi. Pada tingkat departemen, **Sales** memiliki *attrition rate* tertinggi (**20,69%**, `n=319`), diikuti **Human Resources** (**15,79%**, `n=38`) dan **Research & Development** (**15,26%**, `n=701`).
    - **Status Pernikahan (`MaritalStatus`):** Karyawan berstatus *Single* memiliki *attrition rate* tertinggi (**26,70%**) dibandingkan *Married* (**13,36%**) dan *Divorced* (**9,50%**).
    - **Kepuasan Kerja (`JobSatisfaction`) :** Karyawan dengan keluasan kerja (**1 = Low**) mencatat *attrition rate* tertinggi (**22,44%**, `n=205`), diikuti **High (3)** sebesar **19,50%** (`n=318`), **Medium (2)** sebesar **16,41%** (`n=195`), dan paling rendah pada **Very High (4)** sebesar **11,47%** (`n=340`). 
 2. **Profil Karyawan Berisiko Tinggi:**  
