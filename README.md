@@ -105,7 +105,7 @@ python prediction.py data/employee_data_cleaned.csv
    - **Lembur (`OverTime`):** Karyawan yang lembur memiliki *attrition rate* **31,92%** dibandingkan **10,79%** pada karyawan yang tidak lembur. Kombinasi `OverTime = Yes` dan `Travel_Frequently` mencapai **44,26%**.
    - **Peran & Departemen (`JobRole` & `Department`):** *Sales Representative* (**43,1%**, `n=58`) dan *Laboratory Technician* (**26,1%**, `n=188`) mencatat *attrition rate* tinggi. *(Tambahkan angka departemen tertinggi dari output Cell 13)*
    - **Status Pernikahan (`MaritalStatus`):** Karyawan berstatus *Single* memiliki *attrition rate* tertinggi (**26,70%**) dibandingkan *Married* (**13,36%**) dan *Divorced* (**9,50%**).
-   - **Pendapatan, Kepuasan Kerja, & Usia:** *(Lengkapi angka rata-rata `MonthlyIncome` keluar vs bertahan, persentase `JobSatisfaction = Low`, dan `AgeGroup < 25` dari output Cell 13 & Cell 14 notebook.)*
+   - **Kepuasan Kerja (`JobSatisfaction`) :** Karyawan dengan keluasan kerja (**1 = Low**) mencatat *attrition rate* tertinggi (**22,44%**, `n=205`), diikuti **High (3)** sebesar **19,50%** (`n=318`), **Medium (2)** sebesar **16,41%** (`n=195`), dan paling rendah pada **Very High (4)** sebesar **11,47%** (`n=340`). 
 2. **Profil Karyawan Berisiko Tinggi:**  
    Secara umum, risiko *attrition* lebih tinggi berasosiasi dengan karyawan yang bekerja lembur, sering melakukan perjalanan dinas, berstatus lajang (*Single*), berada pada peran *Sales Representative* atau *Laboratory Technician*, serta kelompok usia muda/kepuasan kerja rendah sesuai temuan agregasi notebook.
 3. **Pemanfaatan Model Prediktif:**  
