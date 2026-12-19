@@ -57,8 +57,8 @@ python prediction.py data/employee_data_cleaned.csv
   - *Attrition Rate by Department* (*Bar chart* horizontal).
   - *Attrition Rate by OverTime & BusinessTravel* (*Column/Grouped bar chart*).
   - *Attrition Rate by MaritalStatus* (*Column chart*).
-  - *Attrition Rate by JobSatisfaction* (*Column chart* berurutan ordinal `1. Low` hingga `4. Very High`).
-  - *Attrition Rate by Age Group* (*Column chart* berurutan `< 25` hingga `55+`).
+  - *Attrition Rate by Job Satisfaction* (*Column chart* berurutan ordinal `1. Low` hingga `4. Very High` dengan label persentase).
+  - *Attrition Rate by Age Group* (*Column chart* berurutan `< 25` hingga `55+` dengan label persentase).
 
 **Link Dashboard (Looker Studio):** [Dashboard Employee Attrition Business Dashboard Jaya Jaya Maju](https://datastudio.google.com/reporting/2a7aed0b-be8f-4aaa-ab52-696543051190)
 
@@ -82,10 +82,19 @@ python prediction.py data/employee_data_cleaned.csv
 | ROC-AUC | **0.8223** |
 | PR-AUC | **0.5860** |
 
-*Perbandingan train vs test:* ROC-AUC latih `0.8821` vs uji `0.8223` dan PR-AUC latih `0.6938` vs uji `0.5860`, menunjukkan tidak terjadi *overfitting* ekstrem.
+*Perbandingan train vs test:* ROC-AUC latih `0.8821` vs uji `0.8223` dan PR-AUC latih `0.6938` vs uji `0.5860`, menunjukkan tidak terjadi *overfitting* ekstrem. Ambang keputusan `0.5` dipilih sebagai titik kompromi karena tetap menangkap `75,00%` karyawan yang keluar dan menandai `36,79%` karyawan sebagai berisiko (lebih realistis bagi kapasitas HR dibanding ambang keputusan `0.3` yang menandai `59,91%` atau `0.4` yang menandai `49,53%`).
 
-**Interpretasi bagi HR:**  
-Model berhasil mendeteksi **27 dari 36 karyawan** yang benar-benar keluar (*True Positive*, recall 75%) dan melewatkan **9 karyawan** (*False Negative*). Di sisi lain, dari **78 karyawan** yang diprediksi keluar, **51 di antaranya** sebenarnya bertahan (*False Positive*, precision 35%). Oleh karena itu, skor probabilitas dari model digunakan sebagai **alat prioritas percakapan retensi**, bukan keputusan otomatis.
+**Fitur Paling Berkontribusi (`Permutation Importance`):**  
+Berdasarkan penurunan rata-rata *PR-AUC* pada data uji, fitur yang paling berkontribusi terhadap prediksi model adalah `OverTime` (**0.1702**), `TotalWorkingYears` (**0.0849**), `YearsInCurrentRole` (**0.0820**), `YearsWithCurrManager` (**0.0764**), `JobRole` (**0.0543**), dan `MaritalStatus` (**0.0363**).
+
+**Interpretasi Evaluasi bagi HR:**
+- Berdasarkan validasi silang (5-fold StratifiedKFold pada data latih), **Logistic Regression** (`C=0.1`, `class_weight="balanced"`) dipilih karena memiliki nilai **CV F1 tertinggi (0.5340 vs Random Forest 0.4938)** serta unggul di seluruh metrik utama lainnya: **CV Recall (0.7549 vs 0.4966)**, **CV PR-AUC (0.6094 vs 0.5110)**, dan **CV ROC-AUC (0.8197 vs 0.7825)**.
+- Pada data uji (n = 212, proporsi asli: 176 bertahan dan 36 keluar), model mencapai **Recall 0.75**, **Precision 0.35**, **F1 0.47**, **ROC-AUC 0.8223**, dan **PR-AUC 0.5860** pada ambang keputusan 0.5.
+- Dari confusion matrix, **27 dari 36** karyawan keluar berhasil terdeteksi (*True Positive*), **9 karyawan** tidak terdeteksi (*False Negative*), dan **51 karyawan** yang bertahan ikut ditandai berisiko (*False Positive*).
+- Gap performa data latih dan uji cukup wajar (ROC-AUC `0.8821` vs `0.8223`, PR-AUC `0.6938` vs `0.5860`), menandakan tidak terjadi *overfitting* ekstrem.
+- **Pemilihan Ambang Keputusan (Threshold):** Berdasarkan uji ambang `0.3`–`0.7`, ambang **`0.5`** dipilih sebagai titik kompromi karena tetap menangkap **75,00%** karyawan yang keluar dengan F1 **`0.4737`** dan menandai **36,79%** karyawan berisiko (lebih realistis bagi kapasitas HR dibanding ambang `0.3` yang menandai **59,91%** atau `0.4` yang menandai **49,53%**; sedangkan ambang `0.7` meningkatkan precision ke **0.5000** dengan F1 **0.5135** dan hanya menandai **17,92%** karyawan, namun recall turun menjadi **52,78%**).
+- **Keterkaitan Permutation Importance dengan EDA:** Tiga fitur dengan kontribusi prediksi terbesar berdasarkan penurunan *PR-AUC* adalah **`OverTime` (0.1702)**, **`TotalWorkingYears` (0.0849)**, dan **`YearsInCurrentRole` (0.0820)**, diikuti **`YearsWithCurrManager` (0.0765)**, **`JobRole` (0.0543)**, dan **`MaritalStatus` (0.0364)**. Temuan ini konsisten dengan hasil EDA dan dashboard, di mana jam lembur, peran pekerjaan, dan status pernikahan berasosiasi kuat dengan tingginya *attrition rate*.
+- Karena *precision* pada ambang `0.5` berada di `34,62%`, skor probabilitas model sebaiknya dipakai sebagai **alat prioritas percakapan retensi**, bukan keputusan otomatis.
 
 **Batasan model:**  
 - Ukuran data uji relatif kecil (`n = 212`) dengan hanya 36 sampel kelas keluar.
@@ -100,19 +109,11 @@ python prediction.py data/employee_data_cleaned.csv
 - **Output:** `data/prediction_results.csv` berisi `EmployeeId`, `Attrition_Probability`, `Predicted_Attrition`, dan `Risk_Level` (`Tinggi`, `Sedang`, `Rendah`).
 
 ## Conclusion
-1. **Tingkat Attrition dan Faktor yang Berasosiasi:**  
-   Dari **1.058 karyawan** dengan status `Attrition` yang tercatat (di luar 412 baris tanpa label), sebanyak **179 karyawan (16,92%)** keluar, melebihi ambang 10% yang menjadi perhatian perusahaan. Faktor yang paling menonjol berasosiasi dengan *attrition* antara lain:
-   - **Lembur (`OverTime`):** Karyawan yang lembur memiliki *attrition rate* **31,92%** dibandingkan **10,79%** pada karyawan yang tidak lembur. Kombinasi `OverTime = Yes` dan `Travel_Frequently` mencapai **44,26%**.
-   - **Peran & Departemen (`JobRole` & `Department`):** *Sales Representative* (**43,1%**, `n=58`) dan *Laboratory Technician* (**26,1%**, `n=188`) mencatat *attrition rate* tinggi. Pada tingkat departemen, **Sales** memiliki *attrition rate* tertinggi (**20,69%**, `n=319`), diikuti **Human Resources** (**15,79%**, `n=38`) dan **Research & Development** (**15,26%**, `n=701`).
-   - **Status Pernikahan (`MaritalStatus`):** Karyawan berstatus *Single* memiliki *attrition rate* tertinggi (**26,70%**) dibandingkan *Married* (**13,36%**) dan *Divorced* (**9,50%**).
-   - **Kepuasan Kerja (`JobSatisfaction`) :** Karyawan dengan keluasan kerja (**1 = Low**) mencatat *attrition rate* tertinggi (**22,44%**, `n=205`), diikuti **High (3)** sebesar **19,50%** (`n=318`), **Medium (2)** sebesar **16,41%** (`n=195`), dan paling rendah pada **Very High (4)** sebesar **11,47%** (`n=340`). 
-2. **Profil Karyawan Berisiko Tinggi:**  
-   Secara umum, risiko *attrition* lebih tinggi berasosiasi dengan karyawan yang bekerja lembur, sering melakukan perjalanan dinas, berstatus lajang (*Single*), berada pada peran *Sales Representative* atau *Laboratory Technician*, serta kelompok usia muda/kepuasan kerja rendah sesuai temuan agregasi notebook.
-3. **Pemanfaatan Model Prediktif:**  
-   Model *Logistic Regression* mampu menangkap **75%** (27 dari 36) karyawan yang keluar pada data uji dengan *PR-AUC* **0.5860**, sehingga dapat dimanfaatkan HR bersama *business dashboard* untuk memprioritaskan sesi retensi pada karyawan berisiko tinggi.
+Dari 1.058 karyawan dengan status attrition yang tercatat (di luar 412 baris tanpa label), 179 karyawan (16,92%) telah keluar, di atas ambang 10% yang menjadi perhatian perusahaan. Attrition rate tertinggi ditemukan pada karyawan yang lembur (31,92% vs 10,79%), berstatus lajang (Single, 26,70% vs Married 13,36% dan Divorced 9,50%), berusia < 25 tahun (41,43%, n=70), memiliki kepuasan kerja rendah (Low, 22,44%, n=205), serta kombinasi lembur dan sering melakukan perjalanan dinas (44,26%). Pada tingkat departemen, Sales memiliki attrition rate tertinggi (20,69%, n=319), dengan peran tertinggi pada Sales Representative (43,1%, n=58) dan Laboratory Technician (26,1%, n=188).
+Selain itu, karyawan yang keluar memiliki rata-rata pendapatan bulanan lebih rendah (4.872,94; median 3.388) dibandingkan karyawan yang bertahan (6.982,93; median 5.210), sehingga profil berisiko tinggi berasosiasi dengan karyawan lembur, berusia muda, lajang, berpendapatan lebih rendah, berposisi Sales Representative/Laboratory Technician, dan memiliki kepuasan kerja rendah. Untuk mendukung intervensi dini, model Logistic Regression pada dashboard dan skrip prediksi mencapai Recall 0,75 (mendeteksi 27 dari 36 karyawan keluar), F1 0,47, ROC-AUC 0,8223, dan PR-AUC 0,5860 pada data uji (ambang 0,5), sehingga dapat dimanfaatkan HR sebagai alat prioritas percakapan retensi.
 
 ## Rekomendasi Action Items
 - **Action Item 1: Audit Beban Lembur dan Perjalanan Dinas pada Kelompok Berisiko**  
   Fokuskan evaluasi beban kerja pada karyawan dengan `OverTime = Yes` (*attrition rate* **31,92%**), terutama yang juga `Travel_Frequently` (**44,26%**), serta posisi *Sales Representative* (**43,1%**, `n=58`) dan *Laboratory Technician* (**26,1%**, `n=188`). *Penanggung jawab:* Manajer Departemen & HR Operations. *Indikator keberhasilan:* Penurunan jam lembur berlebih dan *attrition rate* kuartalan pada peran tersebut.
 - **Action Item 2: Program Retensi & Evaluasi 1-on-1 Berbasis Prioritas**  
-  Jalankan sesi konseling *1-on-1* berkala bagi karyawan dengan profil risiko tinggi (terutama berstatus *Single* dengan *attrition rate* **26,70%**, lembur, dan skor risiko `Tinggi`/`Sedang` dari `prediction.py`). *Penanggung jawab:* HR Business Partner (HRBP). *Indikator keberhasilan:* Persentase karyawan berisiko yang mendapatkan tindak lanjut dan tren penurunan *attrition* di bawah 12%.
+  Jalankan sesi konseling *1-on-1* berkala bagi karyawan dengan profil risiko tinggi (terutama berusia **< 25 tahun** dengan *attrition rate* **41,43%**, berstatus *Single* **26,70%**, kepuasan kerja rendah **22,44%**, lembur, dan skor risiko `Tinggi`/`Sedang` dari `prediction.py`). *Penanggung jawab:* HR Business Partner (HRBP). *Indikator keberhasilan:* Persentase karyawan berisiko yang mendapatkan tindak lanjut dan tren penurunan *attrition* di bawah 12%.
