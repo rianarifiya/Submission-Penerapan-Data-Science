@@ -62,7 +62,7 @@ python prediction.py data/employee_data_cleaned.csv
 
 **Link Dashboard (Looker Studio):** [Dashboard Employee Attrition Business Dashboard Jaya Jaya Maju](https://datastudio.google.com/reporting/2a7aed0b-be8f-4aaa-ab52-696543051190)
 
-![Employee Attrition Business Dashboard Jaya Jaya Maju](riana_sk_dicoding-dashboard.png)
+![Employee Attrition Business Dashboard Jaya Jaya Maju](riana_sk_oding-dashboard.png)
 
 ## Menjalankan Sistem Machine Learning
 **Model terpilih:** **Logistic Regression** (`C=0.1`, `class_weight="balanced"`) dalam satu objek `Pipeline` (`StandardScaler`, `OneHotEncoder`, dan classifier), disimpan di `model/attrition_pipeline.joblib`. Model ini dipilih berdasarkan hasil validasi silang **5-fold StratifiedKFold** pada data latih (`n = 846`) karena unggul di seluruh metrik dibanding *Random Forest* serta koefisiennya lebih mudah dijelaskan kepada HR:
